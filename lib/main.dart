@@ -1018,8 +1018,7 @@ class _MainDashboardShellState extends State<MainDashboardShell> {
         return _buildDashboardTab();
     }
   }
-
-  Widget _buildDashboardTab() {
+    Widget _buildDashboardTab() {
     final top = _mostRequested;
     final low = _leastRequested;
     final maxTop = top.isEmpty ? 1 : top.map((e) => e.soldCount).reduce(math.max).clamp(1, 999999);
@@ -1365,7 +1364,71 @@ class _MainDashboardShellState extends State<MainDashboardShell> {
                           color: const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                      Widget _buildOrdersTab() {
+                        child: Text(item.category, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'جملة: ${_fmt(item.wholesalePrice)}  •  بيع: ${_fmt(item.sellPrice)}  •  مباع: ${item.soldCount}',
+                    style: const TextStyle(fontSize: 11.5, color: Color(0xFF475569), fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        item.isLowStock
+                            ? 'كمية محدودة: ${item.quantity} (الحد ${item.minAlert})'
+                            : 'الكمية المتوفرة: ${item.quantity}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: item.isLowStock ? const Color(0xFFDC2626) : const Color(0xFF059669),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          _miniBtn('-', () => _adjustProductQty(item, -1)),
+                          const SizedBox(width: 6),
+                          _miniBtn('+', () => _adjustProductQty(item, 1)),
+                          const SizedBox(width: 8),
+                          IconButton(
+                            tooltip: 'حذف المنتج',
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () => _deleteProduct(item),
+                            icon: const Icon(Icons.delete_outline, color: Color(0xFFDC2626), size: 20),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          }),
+      ],
+    );
+  }
+
+  Widget _miniBtn(String label, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(6),
+      child: Container(
+        width: 28,
+        height: 28,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: const Color(0xFFF1F5F9),
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: const Color(0xFFCBD5E1)),
+        ),
+        child: Text(label, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)),
+      ),
+    );
+  }
+    Widget _buildOrdersTab() {
     return ListView(
       padding: const EdgeInsets.all(14),
       children: [
